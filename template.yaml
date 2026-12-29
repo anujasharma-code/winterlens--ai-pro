@@ -1,0 +1,62 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  WinterLens AI - AWS SAM Template for Serverless Weather Intelligence API
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 256
+    Runtime: nodejs20.x
+
+Resources:
+  WinterLensApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+
+  WeatherFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: lambda-handler.handler
+      Environment:
+        Variables:
+          REPORT_BUCKET_NAME: !Ref WeatherReportsBucket
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref WeatherReportsBucket
+      Events:
+        WeatherApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterLensApi
+            Path: /api/weather
+            Method: get
+        AlertsApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterLensApi
+            Path: /api/alerts
+            Method: get
+        SaveReportApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterLensApi
+            Path: /api/reports/save
+            Method: post
+
+  WeatherReportsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "winterlens-weather-reports-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+Outputs:
+  WinterLensApiEndpoint:
+    Description: "API Gateway endpoint URL for Prod stage for WinterLens AI"
+    Value: !Sub "https://${WinterLensApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"

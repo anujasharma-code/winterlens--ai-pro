@@ -1,0 +1,14 @@
+name = "winterlens-ai-worker"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Configurable Gemini model (defaults to "gemini-helium" in code)
+GEMINI_MODEL = "gemini-helium"
+
+# Restrict to your deployed frontend origin in production, e.g.:
+# ALLOWED_ORIGIN = "https://your-app.pages.dev"
+ALLOWED_ORIGIN = "*"
+
+# Store GEMINI_API_KEY as an encrypted secret — NEVER put it in [vars] or git:
+#   npx wrangler secret put GEMINI_API_KEY

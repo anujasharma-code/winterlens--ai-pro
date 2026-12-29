@@ -1,0 +1,8 @@
+{
+  "name": "  WinterLens AI pro",
+  "description": "Winter intelligence platform for fog monitoring, winter travel windows, AI assistance, and community safety.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
